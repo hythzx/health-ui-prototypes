@@ -5,3 +5,20 @@
 .hero .tile:nth-of-type(1){grid-column:1;grid-row:1}.hero .tile:nth-of-type(2){grid-column:3;grid-row:1}.hero .tile:nth-of-type(3){grid-column:1;grid-row:2}.hero .tile:nth-of-type(4){grid-column:3;grid-row:2}
 .avatar-wrap{inset:0 19% 0;z-index:1}.avatar-wrap img{max-width:none;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .asset-missing{align-self:center;padding:12px 8px;max-width:112px;font-size:11px;line-height:1.5;border-radius:12px;border:1px dashed #d8ab90;background:#fffaf4;color:#94654b;z-index:3}.compare-avatar .asset-missing{font-size:10px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90%}.compare-avatar{pointer-events:auto}.reference-dialog{width:min(92vw,1000px);max-height:90dvh;overflow:auto}.reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.reference-grid figure{margin:0;min-width:0;display:grid;gap:8px;align-content:start}.reference-grid figure:first-child{grid-column:1/-1}.reference-grid img{width:100%;height:auto;display:block;border-radius:12px}.reference-grid figcaption{font-weight:650;font-size:13px}@media(max-width:700px){.reference-grid{grid-template-columns:1fr}.hero{min-height:310px}}
+
+/* Approved PNG asset integration: keep native proportions and transparent edges. */
+.hero{min-height:342px;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr) minmax(0,1fr);gap:8px;isolation:isolate;background:radial-gradient(ellipse at 50% 55%,#ffe1c8 0%,#fff1e6 46%,transparent 75%);border-radius:20px}
+.hero .avatar-wrap{inset:4px 17% 0;overflow:hidden;pointer-events:none}
+.hero .avatar-wrap:after{display:none}
+.hero .avatar-wrap .digital-human{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;max-width:none}
+.hero .tile{position:relative;z-index:2;background:linear-gradient(145deg,#fffaf6f7,#fff3eaf7);border:1px solid #fff;box-shadow:0 5px 16px #b86d3811}
+.profiles button{display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 6px}
+.profile-thumbnail{width:27px;height:27px;border-radius:50%;background:#f4dfce;flex-shrink:0;overflow:hidden;border:1px solid #fff;display:block}
+.profile-thumbnail img{width:100%;height:100%;object-fit:cover;object-position:50% 9%;transform:scale(1.85);transform-origin:50% 12%}
+.profiles button.active .profile-thumbnail{border:2px solid white}
+.compare-avatar{right:2px;top:7px;width:31%;height:143px;overflow:hidden;pointer-events:none}
+.compare-avatar .digital-human{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.compare-main.with-avatar{width:72%}
+.avatar-error{align-self:center;text-align:center;color:var(--muted);font-size:11px;max-width:100px}
+.asset-ready{color:var(--green);font-weight:600}
+@media(max-width:380px){.hero{min-height:310px}.hero .avatar-wrap{inset:4px 16% 0}.profile-thumbnail{width:22px;height:22px}.profiles button{gap:3px;font-size:10px}}
