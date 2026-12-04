@@ -24,8 +24,25 @@ python3 -m http.server 8080
 
 ## 数字人
 
-将之前生成的透明 PNG 放入 assets/avatars/，名称为 `{gender}-{age_group}-{body}.png`。gender 为 male/female，age_group 为 young (18–39)、middle (40–59)、senior (60+)，body 为 slim/standard/full。图片尚未上传时使用 SVG 占位，不会出现破图。用户主动选择体型，不按 BMI 自动判断。原型 PNG 可放在 docs/reference/。
+将之前生成的透明 PNG 放入 assets/avatars/，名称为 `{gender}-{age_group}-{body}.png`。gender 为 male/female，age_group 为 young (18–39)、middle (40–59)、senior (60+)，body 为 slim/standard/full。未安装原始图片时显示明确的导入入口，不使用任何替代 SVG 人物。用户主动选择体型，不按 BMI 自动判断。原型 PNG 可放在 docs/reference/。
 
 ## 说明
 
 没有真实用户认证、服务器、医疗建议、设备接口或权限控制。所有数据为示例，不能用于诊疗。浏览器本地存储仅用于原型，勿录入真实个人或医疗信息。
+
+## 安装已确认的原始素材
+
+必须使用之前交付的 `health-ui-repository-assets.zip`（18 张透明数字人 + 5 张原型设计图），不要重新绘制或压缩人物。
+
+方式 A（推荐，团队共享）：在仓库根目录解压素材包，再提交 Git。
+
+```bash
+unzip ~/Downloads/health-ui-repository-assets.zip -d .
+git add assets/avatars docs/reference
+git commit -m "assets: add approved original avatar and reference PNGs"
+git push origin main
+```
+
+方式 B（立即在浏览器体验）：启动原型后，点击「导入原始图片素材」，直接选择完整 ZIP 或多个 PNG。浏览器会将原始文件保存在 IndexedDB；无需每次导入，但不会自动推送到 GitHub。桌面端可点击「查看确认版设计图」对照原始页面。ZIP 解压需要支持 DecompressionStream(deflate-raw) 的现代浏览器；旧版本可先解压并多选 PNG。
+
+没有素材文件时，页面显示导入入口，不再绘制低保真占位人物。
