@@ -32,14 +32,16 @@ python3 -m http.server 8080
 
 ## 原型设计图对照
 
-数字人已内置，克隆仓库即可运行。个人健康档案、档案切换头像和血糖管理效果均引用同一套 PNG，切换性别、年龄、体型时自动更新。原始 PNG 不重新编码、不拉伸。
+仓库内已包含 18 张数字人 PNG 与 5 张确认版原型 PNG；直接克隆即可加载，无需导入、联网或外部图片服务。
 
-完整界面设计截图尚未提交到 docs/reference/。若需要在桌面端「查看确认版设计图」中显示，将原始截图以以下文件名放入该目录：
+| 页面 | 原始参考图 |
+| --- | --- |
+| 整体设计 | [总览](docs/reference/00-overview.png) |
+| 个人健康档案 | [原图](docs/reference/01-health-profile.png) |
+| 健康数据与饮食运动 | [原图](docs/reference/02-health-data.png) |
+| 血糖管理 | [原图](docs/reference/03-glucose-management.png) |
+| 体脂管理 | [原图](docs/reference/04-bodyfat-management.png) |
 
-- 00-overview.png
-- 01-health-profile.png
-- 02-health-data.png
-- 03-glucose-management.png
-- 04-bodyfat-management.png
+页面顶部提供三种模式：交互原型、设计原图、对照查看。宽屏默认对照，手机默认交互；切换页面时设计图同步更新。整体设计入口可浏览全部 5 张原图，支持查看原始尺寸。原图保留原始比例和分辨率，不作为交互界面的截图背景；交互界面仍使用真实 HTML 控件与内置数字人素材。
 
-也可以在设计图预览窗口导入原始 ZIP 或 PNG。此操作仅用于参考设计图，不是数字人加载的必要步骤。原型页面本身为可交互 HTML，不是整页截图。
+原图是视觉验收标准。当前尚未进行真实浏览器逐页视觉验收，不能视为已完成像素级复刻。
